@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5th Grade Social Studies Scope & Sequence</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #fef6e8 50%, #f0e8fe 100%);
+    min-height: 100vh;
+    padding: 30px 20px 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .header .grade-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #4f46e5, #dc2626);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 22px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #1e3a5f;
+    line-height: 1.2;
+  }
+  .header h1 span {
+    background: linear-gradient(135deg, #4f46e5, #dc2626);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p {
+    font-size: 1rem;
+    color: #6b7c93;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* ── Flow Layout ── */
+  .flow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── Arrow ── */
+  .arrow-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px 0;
+    z-index: 2;
+  }
+  .arrow-shaft {
+    width: 4px;
+    height: 28px;
+    border-radius: 2px;
+  }
+  .arrow-head {
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+  }
+
+  /* ── Unit Block ── */
+  .unit-block {
+    width: 100%;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .unit-block:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.14);
+  }
+
+  /* Unit 1 — indigo */
+  .unit-1 { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border: 2px solid #a5b4fc; }
+  .unit-1 .unit-header { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+  .arrow-1 .arrow-shaft { background: #6366f1; }
+  .arrow-1 .arrow-head { border-top: 16px solid #6366f1; }
+
+  /* Unit 2 — amber */
+  .unit-2 { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #fbbf24; }
+  .unit-2 .unit-header { background: linear-gradient(135deg, #d97706, #f59e0b); }
+  .arrow-2 .arrow-shaft { background: #f59e0b; }
+  .arrow-2 .arrow-head { border-top: 16px solid #f59e0b; }
+
+  /* Unit 3 — rose */
+  .unit-3 { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border: 2px solid #fca5a5; }
+  .unit-3 .unit-header { background: linear-gradient(135deg, #dc2626, #e11d48); }
+
+  /* ── Unit Header ── */
+  .unit-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-bottom: 22px;
+    color: white;
+  }
+  .unit-icon {
+    font-size: 2rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+  .unit-meta {}
+  .unit-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+  .unit-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .unit-dates {
+    font-size: 11.5px;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  /* ── Lesson Grid ── */
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  /* ── Lesson Card ── */
+  .lesson-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(255,255,255,0.82);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    backdrop-filter: blur(6px);
+  }
+  .lesson-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+    background: rgba(255,255,255,0.97);
+  }
+
+  .lesson-num {
+    font-size: 11px;
+    font-weight: 900;
+    color: white;
+    border-radius: 8px;
+    padding: 3px 7px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .unit-1 .lesson-num { background: #4f46e5; }
+  .unit-2 .lesson-num { background: #d97706; }
+  .unit-3 .lesson-num { background: #dc2626; }
+
+  .lesson-text {}
+  .lesson-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+  }
+  .lesson-subtitle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #16a34a;
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+  .lesson-subtitle.dark {
+    color: #1e293b;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 44px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="grade-badge">5th Grade · Social Studies</div>
+  <h1>The Story of <span>US History</span>: Since Time Immemorial to 1791</h1>
+  <p>Scope &amp; Sequence · 3 Units · 5 Lessons · Click any card to open the lesson</p>
+</div>
+
+<div class="flow-container">
+
+  <!-- ══════════════════ UNIT 1 ══════════════════ -->
+  <div class="unit-block unit-1">
+    <div class="unit-header">
+      <div class="unit-icon">🌎</div>
+      <div class="unit-meta">
+        <div class="unit-label">Unit 1</div>
+        <div class="unit-title">Development of Tribal Nations in North America</div>
+        <div class="unit-dates">Since Time Immemorial to 1491</div>
+      </div>
+    </div>
+    <div class="lessons-grid">
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/1JpUWm84jH965llmSdDwq_Nl0JyzAKSjx-Tb4AKXwXXg/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">1.1</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Constitution Day</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/1kGstebI56-Le_rX9AQ0D03qylxzXRK_u5ay3ng3dB6w/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">1.2</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Class Constitution</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/1fTRSV2m_jmCYjlzIgldQ-F9fu9KzoKYYdja7DmjuaLI/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">1.3</div>
+        <div class="lesson-text">
+          <div class="lesson-title">What is History?</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/19jmy4VUqu_yc4PWtNV1vU6RNxBeHbSpKW57mVaSEAgI/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">1.4</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Comparing Maps</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/1grouz9BnVz2JkMruaC-7KhjOjwWmxyWx1Ej3_tBCUOI/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">1.5</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Tribal Nations in North America</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Arrow 1→2 -->
+  <div class="arrow-wrap arrow-1">
+    <div class="arrow-shaft"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- ══════════════════ UNIT 2 ══════════════════ -->
+  <div class="unit-block unit-2">
+    <div class="unit-header">
+      <div class="unit-icon">⚓</div>
+      <div class="unit-meta">
+        <div class="unit-label">Unit 2</div>
+        <div class="unit-title">Encounter, Colonization, and Devastation</div>
+        <div class="unit-dates">1492–1763</div>
+      </div>
+    </div>
+    <div class="lessons-grid">
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/1Si5y9TtGUWKUbkhdQxL5iWsDs8S3AEh0hK3xnUmDlkg/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">2.1</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Early Settlers to North America</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="https://docs.google.com/document/d/1wITHn0egzfTF8fXLu-vkHWHKLrxdfN-1aCtnftsx6nI/edit?usp=drive_link" target="_blank">
+        <div class="lesson-num">2.2</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Effects on Health and Environment</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">2.3</div>
+        <div class="lesson-text">
+          <div class="lesson-title">A Tale of Three Cultures</div>
+          <div class="lesson-subtitle dark">Pequod War &amp; Indigenous Slave Trade</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">2.4</div>
+        <div class="lesson-text">
+          <div class="lesson-title">African Slave Trade</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">2.5</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Colonial Regions</div>
+          <div class="lesson-subtitle dark">Economics, Geography, Religion</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">2.6</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Salem Witch Trials</div>
+          <div class="lesson-subtitle dark">Land/Power Grab &amp; Indigenous Enslavement</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">2.7</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Jamestown</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Arrow 2→3 -->
+  <div class="arrow-wrap arrow-2">
+    <div class="arrow-shaft"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- ══════════════════ UNIT 3 ══════════════════ -->
+  <div class="unit-block unit-3">
+    <div class="unit-header">
+      <div class="unit-icon">🗽</div>
+      <div class="unit-meta">
+        <div class="unit-label">Unit 3</div>
+        <div class="unit-title">Revolution &amp; Constitution</div>
+        <div class="unit-dates">1763–1791</div>
+      </div>
+    </div>
+    <div class="lessons-grid">
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.1</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Why Are People Willing to Revolt?</div>
+          <div class="lesson-subtitle dark">Divisions, Decision-Making &amp; Colonial Economics</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.2</div>
+        <div class="lesson-text">
+          <div class="lesson-title">French and Indian War</div>
+          <div class="lesson-subtitle dark">Indigenous Allies &amp; Abstainers</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.3</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Road to Revolution</div>
+          <div class="lesson-subtitle dark">Proclamation of 1763 &amp; Colonial Acts</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.4</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Boston Massacre</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.5</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Boston Tea Party</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.6</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Intolerable / Coercive Acts</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.7</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Points of View</div>
+          <div class="lesson-subtitle dark">Loyalists, Patriots &amp; Multiple Perspectives</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.8</div>
+        <div class="lesson-text">
+          <div class="lesson-title">1st Continental Congress</div>
+          <div class="lesson-subtitle dark">Who Was There &amp; Who Wasn't</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.9</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Battles of Lexington &amp; Concord</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.10</div>
+        <div class="lesson-text">
+          <div class="lesson-title">2nd Continental Congress</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.11</div>
+        <div class="lesson-text">
+          <div class="lesson-title">Declaration of Independence</div>
+        </div>
+      </a>
+
+      <a class="lesson-card" href="#" target="_blank">
+        <div class="lesson-num">3.12</div>
+        <div class="lesson-text">
+          <div class="lesson-title">The Constitution</div>
+          <div class="lesson-subtitle dark">Law of the Land, Three Branches &amp; Iroquois Influence</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">5th Grade Social Studies · 3 Units · 24 Lessons &nbsp;|&nbsp; Click any lesson card to open the lesson</div>
+
+</body>
+</html>
